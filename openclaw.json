@@ -1,0 +1,357 @@
+{
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "minimax-cn": {
+        "baseUrl": "http://nlb-t00jj2at62s3be8oof.cn-hangzhou.nlb.aliyuncsslb.com/v1",
+        "api": "openai-completions",
+        "apiKey": "YOUR_API_KEY_HERE",
+        "models": [
+          {
+            "id": "MiniMax-M2.5",
+            "name": "MiniMax M2.5",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0.3,
+              "output": 1.2,
+              "cacheRead": 0.03,
+              "cacheWrite": 0.12
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8192
+          }
+        ]
+      },
+      "openai": {
+        "baseUrl": "http://nlb-t00jj2at62s3be8oof.cn-hangzhou.nlb.aliyuncsslb.com/v1",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "qwen-vl-max",
+            "name": "Qwen VL Max",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 32000,
+            "maxTokens": 8192,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          }
+        ]
+      },
+      "zhipu-nlb": {
+        "baseUrl": "http://nlb-t00jj2at62s3be8oof.cn-hangzhou.nlb.aliyuncsslb.com/v1",
+        "api": "openai-completions",
+        "apiKey": "YOUR_API_KEY_HERE",
+        "models": [
+          {
+            "id": "glm-5",
+            "name": "GLM-5 via Zhipu NLB",
+            "input": [
+              "text"
+            ],
+            "contextWindow": 200000,
+            "maxTokens": 8192,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          }
+        ]
+      },
+      "tbox-ai": {
+        "baseUrl": "http://nlb-t00jj2at62s3be8oof.cn-hangzhou.nlb.aliyuncsslb.com/v1",
+        "api": "openai-completions",
+        "apiKey": "YOUR_API_KEY_HERE",
+        "models": [
+          {
+            "id": "deepseek-v4-flash",
+            "name": "DeepSeek V4 Flash",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 1000000,
+            "maxTokens": 384000,
+            "cost": {
+              "input": 0.14,
+              "output": 0.28,
+              "cacheRead": 0.028,
+              "cacheWrite": 0
+            },
+            "compat": {
+              "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": true,
+              "maxTokensField": "max_tokens"
+            }
+          },
+          {
+            "id": "deepseek-v4-flash-official",
+            "name": "DeepSeek V4 Flash (Official)",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 1000000,
+            "maxTokens": 384000,
+            "cost": {
+              "input": 0.14,
+              "output": 0.28,
+              "cacheRead": 0.028,
+              "cacheWrite": 0
+            },
+            "compat": {
+              "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": true,
+              "maxTokensField": "max_tokens"
+            }
+          },
+          {
+            "id": "deepseek-v4-pro",
+            "name": "DeepSeek V4 Pro",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 1000000,
+            "maxTokens": 384000,
+            "cost": {
+              "input": 1.74,
+              "output": 3.48,
+              "cacheRead": 0.145,
+              "cacheWrite": 0
+            },
+            "compat": {
+              "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": true,
+              "maxTokensField": "max_tokens"
+            }
+          },
+          {
+            "id": "deepseek-v4-pro-official",
+            "name": "DeepSeek V4 Pro (Official)",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 1000000,
+            "maxTokens": 384000,
+            "cost": {
+              "input": 1.74,
+              "output": 3.48,
+              "cacheRead": 0.145,
+              "cacheWrite": 0
+            },
+            "compat": {
+              "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": true,
+              "maxTokensField": "max_tokens"
+            }
+          },
+          {
+            "id": "glm-5",
+            "name": "GLM-5",
+            "input": [
+              "text"
+            ],
+            "contextWindow": 200000,
+            "maxTokens": 8192,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          },
+          {
+            "id": "MiniMax-M2.5",
+            "name": "MiniMax M2.5",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 200000,
+            "maxTokens": 8192,
+            "cost": {
+              "input": 0.3,
+              "output": 1.2,
+              "cacheRead": 0.03,
+              "cacheWrite": 0.12
+            }
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "tbox-ai/deepseek-v4-pro-official",
+        "fallbacks": [
+          "tbox-ai/deepseek-v4-flash-official",
+          "tbox-ai/glm-5",
+          "tbox-ai/deepseek-v4-flash"
+        ]
+      },
+      "imageModel": {
+        "primary": "openai/qwen-vl-max"
+      },
+      "models": {
+        "minimax-cn/MiniMax-M2.5": {
+          "alias": "Minimax"
+        },
+        "zhipu-nlb/glm-5": {},
+        "tbox-ai/MiniMax-M2.5": {
+          "alias": "Minimax"
+        },
+        "tbox-ai/glm-5": {},
+        "tbox-ai/deepseek-v4-flash-official": {
+          "alias": "deepseek-v4-flash"
+        },
+        "tbox-ai/deepseek-v4-pro-official": {
+          "alias": "deepseek-v4-pro"
+        },
+        "tbox-ai/deepseek-v4-flash": {}
+      },
+      "workspace": "/root/.openclaw/workspace",
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8
+      },
+      "memorySearch": {
+        "experimental": {
+          "sessionMemory": true
+        },
+        "sources": [
+          "memory"
+        ]
+      },
+      "llm": {
+        "idleTimeoutSeconds": 60
+      }
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "controlUi": {
+      "allowedOrigins": [
+        "*"
+      ],
+      "allowInsecureAuth": true,
+      "dangerouslyDisableDeviceAuth": true
+    },
+    "auth": {
+      "mode": "token",
+      "token": "6d5e5aaf4a643386cca71612ab60d4c6ee8ede6df51da0fd"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "http": {
+      "endpoints": {
+        "chatCompletions": {
+          "enabled": true
+        },
+        "responses": {
+          "enabled": true
+        }
+      }
+    },
+    "nodes": {
+      "denyCommands": [
+        "camera.snap",
+        "camera.clip",
+        "screen.record",
+        "contacts.add",
+        "calendar.add",
+        "reminders.add",
+        "sms.send"
+      ]
+    },
+    "trustedProxies": [
+      "127.0.0.1",
+      "::1"
+    ]
+  },
+  "plugins": {
+    "entries": {
+      "openclaw-weixin": {
+        "enabled": true
+      },
+      "skill-usage-tracker": {
+        "enabled": true
+      },
+      "channel-message-tracker": {
+        "enabled": true
+      },
+      "tbox-ai": {
+        "enabled": true
+      },
+      "memory-core": {
+        "config": {
+          "dreaming": {
+            "enabled": true,
+            "frequency": "0 3 * * *",
+            "timezone": "Asia/Shanghai"
+          }
+        }
+      },
+      "openclaw-lark": {
+        "enabled": true
+      }
+    },
+    "allow": [
+      "feishu",
+      "channel-message-tracker",
+      "openclaw-weixin",
+      "skill-usage-tracker",
+      "tbox-ai",
+      "memory-core",
+      "openclaw-lark"
+    ]
+  },
+  "channels": {
+    "openclaw-weixin": {
+      "enabled": true,
+      "accounts": {
+        "default": {
+          "enabled": true
+        }
+      }
+    },
+    "feishu": {
+      "appId": "cli_aa99487070f89bcf",
+      "appSecret": "vgjc1X6fNafLSrAHE0ZVkebW87P8WHM7",
+      "enabled": true,
+      "connectionMode": "websocket",
+      "requireMention": true,
+      "dmPolicy": "allowlist",
+      "allowFrom": [
+        "ou_5194d88cba8c5e6df88cc8add99096ed"
+      ],
+      "groupAllowFrom": [],
+      "groupPolicy": "allowlist",
+      "groups": {
+        "*": {
+          "enabled": true
+        }
+      }
+    }
+  }
+}
